@@ -19,6 +19,7 @@ in
       modules.media
       modules.printing
       modules.server-web
+      modules.filebrowser-quantum
       modules.home-assistant
       modules.intel-gpu
     ];
@@ -74,6 +75,12 @@ in
     # via the setgid `media` group (created by the transmission/jellyfin modules).
     # Also `romm` for write access to /mnt/data/romm.
     users.users.jenshenrik.extraGroups = [
+      "media"
+      "romm"
+    ];
+
+    # FileBrowser needs the shared groups to manage files created by these services.
+    systemd.services.filebrowser-quantum.serviceConfig.SupplementaryGroups = [
       "media"
       "romm"
     ];

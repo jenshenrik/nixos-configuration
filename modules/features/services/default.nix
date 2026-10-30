@@ -3,6 +3,7 @@
 {
   imports = [
     ./local-network.nix
+    ./filebrowser-quantum.nix
     ./fluidd.nix
     ./adguardhome.nix
     ./home-assistant.nix
