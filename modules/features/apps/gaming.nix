@@ -10,6 +10,7 @@
 
     # Game performance tools
     programs.gamemode.enable = true;
+    users.users.jenshenrik.extraGroups = [ "gamemode" ];
     programs.gamescope.enable = true;
 
     # Useful gaming packages
