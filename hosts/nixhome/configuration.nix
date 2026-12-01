@@ -126,6 +126,8 @@ in
           };
           jellyfin = {
             openFirewall = true;
+            # Leave RAM for DNS and the other services on this 4 GiB host.
+            memoryMax = "1536M";
           };
           romm = {
             openFirewall = true;

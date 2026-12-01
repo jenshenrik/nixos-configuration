@@ -35,6 +35,13 @@
           for VA-API hardware transcoding on the Intel iGPU.
         '';
       };
+
+      memoryMax = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        example = "1536M";
+        description = "Memory limit for Jellyfin and its media probing/transcoding processes.";
+      };
     };
 
     config = {
@@ -43,6 +50,13 @@
       services.jellyfin = {
         enable = true;
         openFirewall = cfg.openFirewall;
+      };
+
+      # Contain media-processing memory spikes within this service rather
+      # than triggering a system-wide OOM that also stalls LAN DNS.
+      systemd.services.jellyfin.serviceConfig = lib.mkIf (cfg.memoryMax != null) {
+        MemoryMax = cfg.memoryMax;
+        OOMPolicy = "stop";
       };
 
       users.users.jellyfin.extraGroups =
