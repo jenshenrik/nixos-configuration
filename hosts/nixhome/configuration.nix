@@ -23,6 +23,7 @@ in
       modules.filebrowser-quantum
       modules.home-assistant
       modules.intel-gpu
+      modules.zram-swap
     ];
 
     boot.loader.systemd-boot.enable = true;
