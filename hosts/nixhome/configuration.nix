@@ -17,6 +17,7 @@ in
       modules.base
       modules.server-admin
       modules.media
+      modules.usenet
       modules.printing
       modules.server-web
       modules.filebrowser-quantum

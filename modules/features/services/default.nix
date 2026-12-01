@@ -13,6 +13,7 @@
     ./romm.nix
     ./spoolman.nix
     ./transmission.nix
+    ./usenet.nix
     ./vpn-namespace.nix
   ];
 }
