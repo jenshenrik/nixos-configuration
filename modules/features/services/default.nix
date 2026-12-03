@@ -6,6 +6,7 @@
     ./filebrowser-quantum.nix
     ./fluidd.nix
     ./adguardhome.nix
+    ./adguardhome-watchdog.nix
     ./home-assistant.nix
     ./homepage.nix
     ./jellyfin.nix
