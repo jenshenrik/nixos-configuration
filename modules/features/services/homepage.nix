@@ -8,7 +8,9 @@ in
   let
     cfg = config.myModules.features.services.homepage;
     groups = lib.groupBy (entry: entry.group) (lib.attrValues cfg.entries);
-    groupOrder = [ "Home" "Media" "Printing" "Network" ];
+    groupOrder = [ "Home" "Media" "Printing" "Downloads" "Network" ];
+    orderedGroups = lib.filter (group: groups ? ${group})
+      (groupOrder ++ lib.subtractLists groupOrder (lib.attrNames groups));
   in
   {
     options.myModules.features.services.homepage = {
@@ -42,7 +44,7 @@ in
 
     config = {
       myModules.features.services.reverseProxy.routes = {
-        home = "127.0.0.1:${toString cfg.port}";
+        "" = "127.0.0.1:${toString cfg.port}";
         ${config.networking.hostName} = "127.0.0.1:${toString cfg.port}";
       };
 
@@ -63,18 +65,16 @@ in
           "localhost"
           "127.0.0.1"
           localNetwork.serverAddress
-          "home.${localNetwork.domain}"
+          localNetwork.domain
           "${config.networking.hostName}.${localNetwork.domain}"
         ];
         settings = {
           title = "nixhome";
           headerStyle = "clean";
-          layout = {
-            "Home" = { style = "row"; columns = 2; };
-            "Media" = { style = "row"; columns = 2; };
-            "Printing" = { style = "row"; columns = 2; };
-            "Network" = { style = "row"; columns = 2; };
-          };
+          # Homepage sorts groups by layout order; a list preserves it in YAML.
+          layout = map (group: {
+            ${group} = { style = "row"; columns = 2; };
+          }) orderedGroups;
         };
         widgets = [
           { resources = { cpu = true; memory = true; disk = [ "/" "/mnt/data" ]; }; }
@@ -82,7 +82,7 @@ in
         ];
         services = map (group: {
           ${group} = map (entry: entry.item) (lib.sort (a: b: a.order < b.order) groups.${group});
-        }) (lib.filter (group: groups ? ${group}) (groupOrder ++ lib.subtractLists groupOrder (lib.attrNames groups)));
+        }) orderedGroups;
       };
     };
   };

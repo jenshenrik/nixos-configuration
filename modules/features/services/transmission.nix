@@ -202,7 +202,7 @@
       myModules.features.services.reverseProxy.routes.transmission =
         "127.0.0.1:${toString config.services.transmission.settings.rpc-port}";
       myModules.features.services.homepage.entries.transmission = {
-        group = "Media";
+        group = "Downloads";
         order = 30;
         item = {
           "Transmission" = {

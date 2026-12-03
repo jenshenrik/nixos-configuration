@@ -79,7 +79,7 @@
       myModules.features.services.reverseProxy.routes.spoolman =
         "127.0.0.1:${toString config.services.spoolman.port}";
       myModules.features.services.homepage.entries.spoolman = {
-        group = "Home";
+        group = "Printing";
         order = 20;
         item = {
           "Spoolman" = {

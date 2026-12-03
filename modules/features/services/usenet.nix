@@ -116,7 +116,7 @@ in
       myModules.features.services = {
         reverseProxy.routes = lib.mapAttrs (_: service: "127.0.0.1:${toString service.port}") frontends;
         homepage.entries = lib.mapAttrs (name: service: {
-          group = "Media";
+          group = "Downloads";
           inherit (service) order;
           item.${service.name} = {
             icon = "${name}.png";
